@@ -1,0 +1,9 @@
+{
+  "name": "edfa-virtual-lab-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workspace launcher for EDFA Virtual Laboratory",
+  "scripts": {
+    "start": "node Perf_Analysis_Optical_Ampli_EDFA-main/server.js"
+  }
+}

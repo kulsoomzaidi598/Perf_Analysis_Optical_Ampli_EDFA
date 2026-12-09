@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REC Banda Virtual Lab — EDFA</title>
+    <link rel="stylesheet" href="./css/main.css?v=5">
+</head>
+<body>
+
+<header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+    <div class="logo">
+        <span>⚗</span> REC Banda Virtual Lab
+        <small>Optical Communication Laboratory</small>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    Physical Sciences › Optical Communication › EDFA Virtual Experiment
+</div>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <h3>Experiment Menu</h3>
+        <a href="#aim">Aim</a>
+        <a href="#theory">Theory</a>
+        <a href="#pretest">Pretest</a>
+        <a href="#procedure">Procedure</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#posttest">Posttest</a>
+        <a href="#references">References</a>
+        <a href="#feedback">Feedback</a>
+    </aside>
+
+    <main class="content">
+
+        <h1>Performance Analysis of Optical Fiber Amplifiers (EDFA)</h1>
+
+        <section id="aim">
+            <h2>Aim</h2>
+
+            <div class="info-box">
+                <p>
+                    To study how an <strong>Erbium-Doped Fiber Amplifier (EDFA)</strong>
+                    boosts a weak light signal directly inside an optical fiber — without
+                    converting it into electricity.
+                </p>
+                <p>
+                    Think of an EDFA as a <strong>light booster</strong> on long fiber
+                    cables so signals stay strong and clear over hundreds of kilometers.
+                </p>
+            </div>
+
+            <h3>What You Will Explore</h3>
+            <div class="card-grid">
+                <div class="feature-card">
+                    <h4>1. Core Working</h4>
+                    <p>See how a pump laser energizes erbium ions to amplify a 1550 nm signal.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>2. Parameter Tuning</h4>
+                    <p>Adjust input power, pump power, fiber length, and signal wavelength.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>3. Gain &amp; Power</h4>
+                    <p>Measure Optical Gain (dB), Output Power (dBm / mW), and Noise Figure.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>4. Graphs &amp; Report</h4>
+                    <p>Compare performance curves and download your readings as a CSV file.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="theory">
+            <h2>Theory</h2>
+
+            <div class="theory-block">
+                <h3>1. Why Do We Need an EDFA?</h3>
+                <p>
+                    As light travels through a long optical fiber, it slowly becomes weak
+                    due to signal loss (attenuation). Instead of converting light into
+                    electricity and back again, an <strong>EDFA</strong> amplifies the
+                    <strong>1550 nm</strong> light signal directly inside the fiber.
+                </p>
+            </div>
+
+            <div class="theory-block">
+                <h3>2. How It Works (4 Simple Steps)</h3>
+                <div class="card-grid">
+                    <div class="step-card">
+                        <span class="step-badge">1</span>
+                        <div>
+                            <h4>Optical Pumping</h4>
+                            <p>A 980 nm or 1480 nm pump laser feeds energy into the fiber via a WDM coupler.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-badge">2</span>
+                        <div>
+                            <h4>Ion Excitation</h4>
+                            <p>Erbium ions (Er<sup>3+</sup>) absorb pump light and jump to a higher energy level.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-badge">3</span>
+                        <div>
+                            <h4>Stimulated Emission</h4>
+                            <p>The incoming 1550 nm signal triggers excited ions to release matching photons.</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-badge">4</span>
+                        <div>
+                            <h4>Amplified Output</h4>
+                            <p>The signal exits much stronger, with minor ASE noise tracked by Noise Figure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>3. Main Components</h3>
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <h4>Pump Laser (980 / 1480 nm)</h4>
+                        <p>Supplies energy to excite erbium ions; 980 nm offers lower noise.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>WDM Coupler</h4>
+                        <p>Combines the 1550 nm signal and pump beam into one fiber.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Erbium-Doped Fiber</h4>
+                        <p>Short Er<sup>3+</sup>-doped silica fiber where amplification happens.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Optical Isolators</h4>
+                        <p>Keep light flowing forward and block backward reflections.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>4. Key Parameters</h3>
+                <table class="param-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Symbol</th>
+                            <th>Unit</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Input Signal Power</td>
+                            <td>P<sub>in</sub></td>
+                            <td>dBm / mW</td>
+                            <td>Incoming signal strength</td>
+                        </tr>
+                        <tr>
+                            <td>Output Signal Power</td>
+                            <td>P<sub>out</sub></td>
+                            <td>dBm / mW</td>
+                            <td>Amplified output strength</td>
+                        </tr>
+                        <tr>
+                            <td>Pump Power</td>
+                            <td>P<sub>pump</sub></td>
+                            <td>mW</td>
+                            <td>Energy supplied by pump laser</td>
+                        </tr>
+                        <tr>
+                            <td>Fiber Length</td>
+                            <td>L</td>
+                            <td>m</td>
+                            <td>Length of doped fiber section</td>
+                        </tr>
+                        <tr>
+                            <td>Optical Gain</td>
+                            <td>G</td>
+                            <td>dB</td>
+                            <td>Amplification factor of EDFA</td>
+                        </tr>
+                        <tr>
+                            <td>Noise Figure</td>
+                            <td>NF</td>
+                            <td>dB</td>
+                            <td>SNR drop caused by ASE noise</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="theory-block">
+                <h3>5. Formulas at a Glance</h3>
+                <div class="formula-grid">
+                    <div class="formula">
+                        Gain (dB) = 10 log<sub>10</sub>(P<sub>out</sub> / P<sub>in</sub>)
+                    </div>
+                    <div class="formula">
+                        P<sub>out</sub> (dBm) = P<sub>in</sub> (dBm) + Gain (dB)
+                    </div>
+                    <div class="formula">
+                        Power (mW) = 10<sup>(Power in dBm / 10)</sup>
+                    </div>
+                    <div class="formula">
+                        Noise Figure (dB) = SNR<sub>in</sub> &minus; SNR<sub>out</sub>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-block">
+                <h3>6. EDFA Block Diagram</h3>
+                <div class="edfa-diagram">
+                    <div class="diagram-box">
+                        <strong>Input Signal</strong>
+                        <span>1550 nm</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">
+                        <strong>WDM Coupler</strong>
+                        <span>Signal + Pump</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box fiber">
+                        <strong>Erbium Doped Fiber</strong>
+                        <span>Optical Amplification</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">
+                        <strong>Output Signal</strong>
+                        <span>Amplified</span>
+                    </div>
+                    <div class="pump-line">
+                        ↑ Pump Laser (980 / 1480 nm)
+                    </div>
+                </div>
+                <p class="diagram-note">
+                    Pump light excites erbium ions so the weak 1550 nm signal is amplified via stimulated emission.
+                </p>
+            </div>
+
+            <div class="theory-block">
+                <h3>7. Advantages &amp; Real-World Uses</h3>
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <h4>High All-Optical Gain</h4>
+                        <p>Delivers 20–35 dB gain without slow electrical conversion.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Multi-Channel WDM</h4>
+                        <p>Amplifies many C-band wavelengths at the same time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Where It's Used</h4>
+                        <p>Submarine cables, long-haul DWDM links, and FTTH networks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pretest">
+            <h2>Pretest</h2>
+            <p class="section-lead">
+                Quick check before you begin: <strong>12 questions</strong> per attempt.
+                A fresh question set loads automatically every time you submit.
+            </p>
+
+            <div class="quiz-meta" id="pretestMeta"></div>
+            <div id="pretestResult" class="quiz-summary" aria-live="polite"></div>
+            <div id="pretestQuestions"></div>
+
+            <div class="quiz-actions">
+                <button type="button" onclick="checkQuiz('pretest')">Submit Pretest</button>
+                <button type="button" class="reset" onclick="renderQuiz('pretest')">Load New Questions</button>
+            </div>
+        </section>
+
+        <section id="procedure">
+            <h2>Procedure</h2>
+            <p class="section-lead">
+                Follow these 8 simple steps to run the virtual EDFA experiment and analyze its results.
+            </p>
+
+            <div class="card-grid">
+                <div class="step-card">
+                    <span class="step-badge">1</span>
+                    <div>
+                        <h4>Open Simulation</h4>
+                        <p>Select <strong>Simulation</strong> from the Experiment Menu.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">2</span>
+                    <div>
+                        <h4>Set Input Power</h4>
+                        <p>Choose Input Signal Power between -30 dBm and 0 dBm.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">3</span>
+                    <div>
+                        <h4>Adjust Pump Power</h4>
+                        <p>Set Pump Power from 10 mW up to 200 mW.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">4</span>
+                    <div>
+                        <h4>Pick Fiber Length</h4>
+                        <p>Select Erbium-Doped Fiber Length (1 m to 30 m).</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">5</span>
+                    <div>
+                        <h4>Select Wavelength</h4>
+                        <p>Choose 1530 nm, 1550 nm, or 1560 nm from the list.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">6</span>
+                    <div>
+                        <h4>Run Simulation</h4>
+                        <p>Click <strong>Run Simulation</strong> to compute gain and power.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">7</span>
+                    <div>
+                        <h4>Inspect Graphs</h4>
+                        <p>Review Gain vs Pump Power and Gain vs Fiber Length plots.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <span class="step-badge">8</span>
+                    <div>
+                        <h4>Export CSV Data</h4>
+                        <p>Repeat with new settings and download the observation table.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulation">
+            <h2>EDFA Virtual Experiment</h2>
+            <p class="section-lead">
+                Adjust the parameters below and click <strong>Run Simulation</strong> to observe gain, output power, graphs, and readings.
+            </p>
+
+            <h3>1. EDFA Block Diagram</h3>
+            <div class="edfa-diagram">
+                <div class="diagram-box">
+                    <strong>Input Signal</strong>
+                    <span>1550 nm</span>
+                </div>
+                <div class="arrow">→</div>
+                <div class="diagram-box">
+                    <strong>WDM Coupler</strong>
+                    <span>Signal + Pump</span>
+                </div>
+                <div class="arrow">→</div>
+                <div class="diagram-box fiber">
+                    <strong>Erbium Doped Fiber</strong>
+                    <span>Amplification</span>
+                </div>
+                <div class="arrow">→</div>
+                <div class="diagram-box">
+                    <strong>Optical Output</strong>
+                    <span>Amplified Signal</span>
+                </div>
+                <div class="pump-line">
+                    ↑ Pump Laser (980 nm / 1480 nm)
+                </div>
+            </div>
+
+            <h3>2. Simulation Parameters</h3>
+            <div class="simulator">
+                <div class="simulator-grid">
+                    <div class="control">
+                        <label for="inputPower">Input Signal Power (dBm)</label>
+                        <input type="range" id="inputPower" min="-30" max="0" value="-20">
+                        <span id="inputValue">-20 dBm</span>
+                    </div>
+
+                    <div class="control">
+                        <label for="pumpPower">Pump Power (mW)</label>
+                        <input type="range" id="pumpPower" min="10" max="200" value="100">
+                        <span id="pumpValue">100 mW</span>
+                    </div>
+
+                    <div class="control">
+                        <label for="fiberLength">Erbium Doped Fiber Length (m)</label>
+                        <input type="range" id="fiberLength" min="1" max="30" value="15">
+                        <span id="lengthValue">15 m</span>
+                    </div>
+
+                    <div class="control">
+                        <label for="wavelength">Signal Wavelength (nm)</label>
+                        <select id="wavelength">
+                            <option value="1530">1530 nm</option>
+                            <option value="1550" selected>1550 nm</option>
+                            <option value="1560">1560 nm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" onclick="runSimulation()">Run Simulation</button>
+                <button type="button" class="reset" onclick="resetSimulation()">Reset</button>
+
+                <h3>3. Simulation Results</h3>
+                <div class="results">
+                    <div class="result-card">
+                        <span>Optical Gain</span>
+                        <strong id="gainResult">-- dB</strong>
+                    </div>
+                    <div class="result-card">
+                        <span>Output Power (dBm)</span>
+                        <strong id="outputResult">-- dBm</strong>
+                    </div>
+                    <div class="result-card">
+                        <span>Output Power (mW)</span>
+                        <strong id="milliwattResult">-- mW</strong>
+                    </div>
+                    <div class="result-card">
+                        <span>Estimated Noise Figure</span>
+                        <strong id="noiseResult">-- dB</strong>
+                    </div>
+                </div>
+
+                <h3>Performance Analysis</h3>
+                <div class="chart">
+                    <div class="bar" id="gainBar"></div>
+                </div>
+                <p id="analysisText">Run simulation to view performance analysis.</p>
+            </div>
+
+            <div class="graph-toolbar">
+                <div class="graph-toolbar-left">
+                    <strong>Graph Display Mode:</strong>
+                    <div class="mode-switch" role="group" aria-label="Graph dimension mode">
+                        <button type="button" id="mode2DBtn" class="mode-btn active" onclick="setGraphMode('2d')">
+                            2D Graph
+                        </button>
+                        <button type="button" id="mode3DBtn" class="mode-btn" onclick="setGraphMode('3d')">
+                            3D Interactive
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="reset3DBtn" class="mode-reset-btn" onclick="reset3DAngle()" hidden>
+                    Reset 3D Angle
+                </button>
+            </div>
+
+            <h3>4. Gain vs Pump Power</h3>
+            <p id="pumpGraphDesc">Shows how optical gain rises with pump power and begins to saturate.</p>
+            <div class="graph-container">
+                <canvas id="pumpGraph" width="800" height="430"></canvas>
+                <p class="graph-hint" id="pumpGraphHint">Hover over points to inspect Gain values.</p>
+            </div>
+
+            <h3>5. Gain vs Fiber Length</h3>
+            <p id="lengthGraphDesc">Shows the optimal erbium-doped fiber length for maximum gain.</p>
+            <div class="graph-container">
+                <canvas id="lengthGraph" width="800" height="430"></canvas>
+                <p class="graph-hint" id="lengthGraphHint">Hover over points to inspect Gain values.</p>
+            </div>
+
+            <h3>6. Experimental Observation Table</h3>
+            <p>Each simulation run adds a new reading below.</p>
+            <div class="table-wrapper">
+                <table id="observationTable">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Input Power (dBm)</th>
+                            <th>Pump Power (mW)</th>
+                            <th>Fiber Length (m)</th>
+                            <th>Gain (dB)</th>
+                            <th>Output Power (dBm)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="observationBody"></tbody>
+                </table>
+            </div>
+
+            <button type="button" onclick="downloadCSV()">Download Results (CSV)</button>
+            <button type="button" class="reset" onclick="clearObservations()">Clear Observations</button>
+            <p id="downloadMessage" class="result"></p>
+        </section>
+
+        <section id="posttest">
+            <h2>Posttest</h2>
+            <p class="section-lead">
+                Verify what you learned from the simulation: <strong>12 questions</strong> per attempt.
+                A new set of questions loads automatically after every submission.
+            </p>
+
+            <div class="quiz-meta" id="posttestMeta"></div>
+            <div id="posttestResult" class="quiz-summary" aria-live="polite"></div>
+            <div id="posttestQuestions"></div>
+
+            <div class="quiz-actions">
+                <button type="button" onclick="checkQuiz('posttest')">Submit Posttest</button>
+                <button type="button" class="reset" onclick="renderQuiz('posttest')">Load New Questions</button>
+            </div>
+        </section>
+
+        <section id="references">
+            <h2>References</h2>
+            <p class="section-lead">
+                Recommended textbooks, official Virtual Labs portal, and landmark EDFA research papers.
+            </p>
+
+            <div class="ref-group">
+                <h3>Books &amp; Learning Portals</h3>
+                <div class="paper-grid">
+                    <div class="paper-card">
+                        <div>
+                            <h4>Fiber-Optic Communication Systems</h4>
+                            <p class="paper-meta">Govind P. Agrawal · 5th Edition, Wiley (ISBN 978-1-119-73736-0)</p>
+                        </div>
+                        <a class="paper-link" href="https://www.wiley.com" target="_blank" rel="noopener noreferrer">
+                            Wiley Catalog ↗
+                        </a>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>Optical Fiber Communications: Principles and Practice</h4>
+                            <p class="paper-meta">John M. Senior &amp; M. Yousif Jamro · 3rd Edition, Pearson (ISBN 978-0130326812)</p>
+                        </div>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>Virtual Labs — Ministry of Education, Govt. of India</h4>
+                            <p class="paper-meta">National Mission on Education through ICT (NMEICT) Open Lab Platform</p>
+                        </div>
+                        <a class="paper-link" href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer">
+                            Visit vlab.co.in ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ref-group">
+                <h3>Related Research Papers</h3>
+                <div class="paper-grid">
+                    <div class="paper-card">
+                        <div>
+                            <h4>1. Low-noise erbium-doped fibre amplifier operating at 1.54 &mu;m</h4>
+                            <p class="paper-meta">R. J. Mears et al. · <em>Electronics Letters</em>, Vol. 23, No. 19 (1987)</p>
+                        </div>
+                        <a class="paper-link" href="https://doi.org/10.1049/el:19870719" target="_blank" rel="noopener noreferrer">
+                            DOI: 10.1049/el:19870719 ↗
+                        </a>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>2. High-gain erbium-doped traveling-wave fiber amplifier</h4>
+                            <p class="paper-meta">E. Desurvire, J. R. Simpson &amp; P. C. Becker · <em>Optics Letters</em> (1987)</p>
+                        </div>
+                        <a class="paper-link" href="https://doi.org/10.1364/OL.12.000888" target="_blank" rel="noopener noreferrer">
+                            DOI: 10.1364/OL.12.000888 ↗
+                        </a>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>3. Modeling erbium-doped fiber amplifiers</h4>
+                            <p class="paper-meta">C. R. Giles &amp; E. Desurvire · <em>Journal of Lightwave Technology</em> (1991)</p>
+                        </div>
+                        <a class="paper-link" href="https://doi.org/10.1109/50.65886" target="_blank" rel="noopener noreferrer">
+                            DOI: 10.1109/50.65886 ↗
+                        </a>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>4. Performance analysis of erbium doped fiber amplifiers</h4>
+                            <p class="paper-meta"><em>14th National Conference on Electrical, Electronics &amp; Computer Engg. (SIU)</em> (2009)</p>
+                        </div>
+                        <a class="paper-link" href="https://doi.org/10.1109/SIU.2009.5136515" target="_blank" rel="noopener noreferrer">
+                            DOI: 10.1109/SIU.2009.5136515 ↗
+                        </a>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>5. Performance analysis of EDFA amplifier for DWDM system</h4>
+                            <p class="paper-meta"><em>INDIACom International Conference</em> (2014)</p>
+                        </div>
+                        <a class="paper-link" href="https://doi.org/10.1109/IndiaCom.2014.6828081" target="_blank" rel="noopener noreferrer">
+                            DOI: 10.1109/IndiaCom.2014.6828081 ↗
+                        </a>
+                    </div>
+
+                    <div class="paper-card">
+                        <div>
+                            <h4>6. Wide-band bismuth-based erbium-doped fiber amplifier with a flat-gain characteristic</h4>
+                            <p class="paper-meta"><em>IEEE Photonics Journal</em> (2009)</p>
+                        </div>
+                        <a class="paper-link" href="https://doi.org/10.1109/JPHOT.2009.2037725" target="_blank" rel="noopener noreferrer">
+                            DOI: 10.1109/JPHOT.2009.2037725 ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback">
+            <h2>Feedback</h2>
+            <p class="section-lead">Share your experience or suggestions about this virtual lab.</p>
+
+            <form id="feedbackForm">
+                <label for="studentName">Your Name</label>
+                <input type="text" id="studentName" placeholder="Enter your name" required>
+
+                <label for="feedbackText">Your Feedback</label>
+                <textarea id="feedbackText" placeholder="Write your feedback..." required></textarea>
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+
+            <p id="feedbackResult" class="result"></p>
+        </section>
+
+    </main>
+</div>
+
+<script src="./js/main.js?v=5"></script>
+</body>
+</html>
