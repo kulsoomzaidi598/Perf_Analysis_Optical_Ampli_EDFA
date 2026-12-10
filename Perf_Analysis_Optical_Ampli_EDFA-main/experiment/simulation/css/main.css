@@ -209,7 +209,8 @@ h3 {
     margin: 24px 0 12px;
 }
 
-p, li {
+p,
+li {
     font-size: 15.5px;
     color: #3d4f60;
 }
@@ -218,7 +219,8 @@ p {
     margin-bottom: 10px;
 }
 
-ul, ol {
+ul,
+ol {
     padding-left: 22px;
 }
 
@@ -361,7 +363,7 @@ button:active {
     padding-bottom: 0;
 }
 
-.theory-block > h3:first-child {
+.theory-block>h3:first-child {
     margin-top: 4px;
 }
 
@@ -996,6 +998,271 @@ footer p {
     }
 
     .arrow {
+        transform: rotate(90deg);
+    }
+}
+
+/* =========================================
+   EDFA SIMULATION - LANDSCAPE LAYOUT
+   ========================================= */
+
+#simulation {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Main two-column layout */
+#simulation .simulation-landscape {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+    gap: 16px;
+    width: 100%;
+    align-items: start;
+}
+
+/* Left column */
+#simulation .sim-left {
+    min-width: 0;
+}
+
+#simulation .sim-left .edfa-diagram {
+    min-height: 110px;
+    padding: 12px;
+}
+
+#simulation .simulator {
+    padding: 14px;
+    margin-bottom: 0;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Parameters in two columns */
+#simulation .simulator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#simulation .control {
+    min-width: 0;
+}
+
+#simulation .control input[type="range"],
+#simulation .control select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Results in two columns */
+#simulation .results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#simulation .result-card {
+    min-width: 0;
+    padding: 10px;
+}
+
+/* Right column - graphs */
+#simulation .sim-right {
+    min-width: 0;
+}
+
+#simulation .graph-toolbar {
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+/* Graphs side by side */
+#simulation .graphs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#simulation .graph-panel {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+#simulation .graph-panel h3 {
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+#simulation .graph-panel p {
+    font-size: 12px;
+}
+
+#simulation .graph-container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+#simulation .graph-container canvas {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+}
+
+/* Observation table uses full width */
+#simulation .sim-observations {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+}
+
+#simulation .sim-observations .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#simulation .sim-observations table {
+    width: 100%;
+    min-width: 650px;
+}
+
+/* Keep the graph and controls together on laptop screens */
+@media (min-width: 1100px) {
+    #simulation .simulation-landscape {
+        grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.5fr);
+    }
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 900px) {
+    #simulation .simulation-landscape {
+        grid-template-columns: 1fr;
+    }
+
+    #simulation .sim-observations {
+        grid-column: 1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    #simulation .graphs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #simulation .simulator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #simulation .results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* EDFA 2D BLOCK DIAGRAM */
+
+.edfa-2d-diagram {
+    width: 100%;
+    padding: 25px 15px;
+    background: #f1f7ff;
+    border: 1px solid #c8dafa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.edfa-node {
+    min-width: 105px;
+    padding: 15px 10px;
+    text-align: center;
+    background: white;
+    border: 2px solid #4385d5;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #173b67;
+    font-size: 13px;
+}
+
+.edfa-node span {
+    font-size: 11px;
+    color: #52677f;
+}
+
+.input-node {
+    border-color: #159b73;
+}
+
+.output-node {
+    border-color: #159b73;
+}
+
+.fiber-node {
+    background: #e1efff;
+    border-color: #1765bd;
+}
+
+.edfa-arrow {
+    color: #1765bd;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.pump-connection {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.pump-box {
+    padding: 12px 25px;
+    background: #fff4d6;
+    border: 2px solid #e5a522;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+    color: #805600;
+}
+
+.pump-box span {
+    font-size: 12px;
+}
+
+.pump-arrow {
+    font-size: 25px;
+    color: #d28a00;
+}
+
+.pump-label {
+    font-size: 12px;
+    color: #52677f;
+}
+
+@media (max-width: 700px) {
+    .edfa-2d-diagram {
+        flex-direction: column;
+    }
+
+    .edfa-arrow {
         transform: rotate(90deg);
     }
 }
